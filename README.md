@@ -12,7 +12,7 @@ An interactive 3D luxury residential development showcase and private viewing bo
 | --- | --- |
 | **Frontend** | Next.js `16.5.1`, React `19.3.1`, TypeScript, Tailwind CSS, Three.js, `@react-three/fiber` `9.8.2`, `@react-three/drei` `10.7.9`, Framer Motion, React Hook Form, Zod, Lucide Icons, self-hosted `@fontsource` fonts |
 | **Backend** | Bun `1.4+`, Elysia `1.4+`, `@elysiajs/cors`, TypeScript, Zod, Nodemailer |
-| **Deployment** | Vercel (Frontend), Render / Railway / Fly.io via Docker (`oven/bun:1-alpine`), Docker Compose |
+| **Deployment** | Vercel (Frontend), Render 
 
 ---
 
@@ -163,35 +163,6 @@ npm run build
 # Backend TypeScript check
 cd backend
 ./node_modules/.bin/tsc --noEmit
-```
-
----
-
-## Deployment
-
-### Option 1: Vercel (Frontend) + Render / Railway (Backend)
-
-1. **Deploy Backend on Render (Docker)**:
-   - Connect your GitHub repository and set **Root Directory** to `backend`.
-   - Choose **Docker** (uses [backend/Dockerfile](file:///home/mob_100/Documents/portfolio/project%202/backend/Dockerfile) with `oven/bun:1-alpine`, compatible with `bun.lock` v2).
-   - Add all backend environment variables (`PORT`, `FRONTEND_URL`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, `SALES_EMAIL`) in the Render dashboard.
-   - Verify `https://<your-backend>.onrender.com/api/health` returns `"smtpConfigured": true`.
-
-2. **Deploy Frontend on Vercel**:
-   - Import the same repository in Vercel and set **Root Directory** to `frontend`.
-   - Framework Preset: **Next.js** (`npm run build`).
-   - Add `NEXT_PUBLIC_API_URL=https://<your-backend>.onrender.com` (no trailing slash).
-   - Deploy and copy the live Vercel URL (`https://<your-app>.vercel.app`).
-
-3. **Sync CORS on Backend**:
-   - Set `FRONTEND_URL=https://<your-app>.vercel.app` in your backend host's environment variables and restart/redeploy so browser booking submissions succeed.
-
-### Option 2: Docker Compose (Single Host / VPS)
-
-Populate `backend/.env`, update `FRONTEND_URL` and `NEXT_PUBLIC_API_URL` in [docker-compose.yml](file:///home/mob_100/Documents/portfolio/project%202/docker-compose.yml), and start both containers:
-
-```bash
-docker compose up --build -d
 ```
 
 ---
