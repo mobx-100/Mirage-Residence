@@ -1,6 +1,6 @@
 'use client';
 
-import React, { Suspense, useEffect, useState } from 'react';
+import React, { Suspense, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { MirageTowerScene, TowerMode } from './MirageTower';
 import type { TimeOfDay } from '@/types/residence';
@@ -45,12 +45,8 @@ export function TowerCanvas({
   onHoverFloor,
   onSelectFloor,
 }: TowerCanvasProps) {
-  const [webglSupported, setWebglSupported] = useState<boolean>(true);
+  const [webglSupported] = useState<boolean>(() => isWebGLAvailable());
   const [sceneReady, setSceneReady] = useState<boolean>(false);
-
-  useEffect(() => {
-    setWebglSupported(isWebGLAvailable());
-  }, []);
 
   if (!webglSupported) {
     return <WebGLFallback mode={mode} />;

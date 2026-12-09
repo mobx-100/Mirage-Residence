@@ -566,11 +566,7 @@ function CutawayScene({
 }
 
 export function FloorCutaway3D(props: FloorCutaway3DProps) {
-  const [webglOk, setWebglOk] = useState(true);
-
-  useEffect(() => {
-    setWebglOk(isWebGLAvailable());
-  }, []);
+  const [webglOk] = useState(() => isWebGLAvailable());
 
   if (!webglOk) {
     return (

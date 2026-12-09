@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import {
   ArrowLeft,
@@ -42,7 +42,6 @@ function PanoramaSphere({
   camStateRef: React.MutableRefObject<PanoramaCameraState>;
   onTextureLoaded: () => void;
 }) {
-  const { camera } = useThree();
   const [texture, setTexture] = useState<THREE.Texture | null>(null);
 
   useEffect(() => {
@@ -82,7 +81,7 @@ function PanoramaSphere({
     };
   }, []);
 
-  useFrame((_, delta) => {
+  useFrame((frameState, delta) => {
     const dt = Math.min(delta, 0.05);
     const state = camStateRef.current;
 
@@ -94,7 +93,7 @@ function PanoramaSphere({
     state.currentLat = THREE.MathUtils.lerp(state.currentLat, state.targetLat, dt * 8);
     state.currentFov = THREE.MathUtils.lerp(state.currentFov, state.targetFov, dt * 8);
 
-    const persp = camera as THREE.PerspectiveCamera;
+    const persp = frameState.camera as THREE.PerspectiveCamera;
     if (Math.abs(persp.fov - state.currentFov) > 0.05) {
       persp.fov = state.currentFov;
       persp.updateProjectionMatrix();
@@ -108,7 +107,7 @@ function PanoramaSphere({
       50 * Math.cos(phi),
       50 * Math.sin(phi) * Math.sin(theta)
     );
-    camera.lookAt(lookAtPoint);
+    frameState.camera.lookAt(lookAtPoint);
   });
 
   if (!texture) return null;
@@ -127,7 +126,7 @@ export function VirtualTourViewer({ onBackToFloorPlan }: VirtualTourViewerProps)
   const [autoRotate, setAutoRotate] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [fovDisplay, setFovDisplay] = useState(72);
-  const [webglOk, setWebglOk] = useState(true);
+  const [webglOk] = useState(() => isWebGLAvailable());
 
   const containerRef = useRef<HTMLDivElement>(null);
   const dragStartRef = useRef<{ x: number; y: number; lon: number; lat: number } | null>(null);
@@ -143,10 +142,6 @@ export function VirtualTourViewer({ onBackToFloorPlan }: VirtualTourViewerProps)
   });
 
   const activeRoom = PANORAMA_ROOMS.find((r) => r.id === activeRoomId) ?? PANORAMA_ROOMS[0];
-
-  useEffect(() => {
-    setWebglOk(isWebGLAvailable());
-  }, []);
 
   useEffect(() => {
     camStateRef.current.autoRotate = autoRotate;
