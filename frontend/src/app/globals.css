@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-porcelain: #F2F6FA;
+  --bg-porcelain-alt: #E8EEF5;
+  --ink-navy: #0C1625;
+  --accent-azure: #2E6495;
+  --border-cool: #D7E0EA;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #F2F6FA;
+  color: #0C1625;
+}
+
+body {
+  background-color: #F2F6FA;
+  color: #0C1625;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #2E6495;
+  color: #F8FAFD;
+}
+
+/* Custom subtle architectural scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #E8EEF5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #5C98CC;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2E6495;
+}
